@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finans App - Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-btn { background: #4CAF50; color: white; padding: 10px 20px; margin: 10px; border: none; cursor: pointer; }
+        .test-btn:hover { background: #45a049; }
+        .error { color: red; background: #ffe6e6; padding: 10px; margin: 10px 0; }
+        .success { color: green; background: #e6ffe6; padding: 10px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>🔧 Finans App Test Sayfası</h1>
+    
+    <div id="status"></div>
+    
+    <h2>1. JavaScript Test</h2>
+    <button class="test-btn" onclick="testJS()">JavaScript Çalışıyor mu?</button>
+    <div id="js-result"></div>
+    
+    <h2>2. Ana Sayfa Test</h2>
+    <button class="test-btn" onclick="openMainApp()">Ana Uygulamayı Aç</button>
+    
+    <h2>3. Debug Bilgileri</h2>
+    <div id="debug-info"></div>
+    
+    <script>
+        function testJS() {
+            document.getElementById('js-result').innerHTML = '<div class="success">✅ JavaScript çalışıyor!</div>';
+            console.log('JavaScript test başarılı');
+        }
+        
+        function openMainApp() {
+            window.location.href = 'index.html';
+        }
+        
+        // Sayfa yüklendiğinde otomatik testler
+        window.addEventListener('DOMContentLoaded', function() {
+            const debugInfo = document.getElementById('debug-info');
+            debugInfo.innerHTML = `
+                <p><strong>User Agent:</strong> ${navigator.userAgent}</p>
+                <p><strong>Browser:</strong> ${getBrowserName()}</p>
+                <p><strong>Current Time:</strong> ${new Date().toLocaleString()}</p>
+                <p><strong>Console Açma:</strong></p>
+                <ul>
+                    <li>Chrome/Edge: F12 veya Ctrl+Shift+I</li>
+                    <li>Firefox: F12 veya Ctrl+Shift+K</li>
+                    <li>Safari: Cmd+Option+I</li>
+                    <li>Alternatif: Sağ tık > "Öğeyi İncele"</li>
+                </ul>
+            `;
+            
+            document.getElementById('status').innerHTML = '<div class="success">✅ Test sayfası yüklendi - JavaScript çalışıyor</div>';
+        });
+        
+        function getBrowserName() {
+            const userAgent = navigator.userAgent;
+            if (userAgent.includes('Chrome')) return 'Chrome';
+            if (userAgent.includes('Firefox')) return 'Firefox';
+            if (userAgent.includes('Safari')) return 'Safari';
+            if (userAgent.includes('Edge')) return 'Edge';
+            if (userAgent.includes('Opera')) return 'Opera';
+            return 'Unknown';
+        }
+        
+        console.log('🔧 Test sayfası hazır - Ana uygulamada sorun varsa bu sayfayı kullanın');
+    </script>
+</body>
+</html>
